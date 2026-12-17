@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Data;
 using System.Data.SqlClient;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace QLNhanVien
@@ -11,12 +9,6 @@ namespace QLNhanVien
     public partial class QLNhanVien : System.Web.UI.Page
     {
         private string ConnStr => ConfigurationManager.ConnectionStrings["QLNhanVienConnectionString"].ConnectionString;
-
-        private bool IsEditMode
-        {
-            get { return ViewState["IsEditMode"] != null && (bool)ViewState["IsEditMode"]; }
-            set { ViewState["IsEditMode"] = value; }
-        }
 
         private int TotalRecords
         {
@@ -67,6 +59,7 @@ namespace QLNhanVien
         {
             if (e.CommandName == "Page")
             {
+                GridView1.EditIndex = -1;
                 GridView1.PageIndex = int.Parse(e.CommandArgument.ToString());
                 GridView1.DataBind();
             }
@@ -76,6 +69,7 @@ namespace QLNhanVien
         {
             if (GridView1.PageIndex > 0)
             {
+                GridView1.EditIndex = -1;
                 GridView1.PageIndex--;
                 GridView1.DataBind();
             }
@@ -85,6 +79,7 @@ namespace QLNhanVien
         {
             if (GridView1.PageIndex < GridView1.PageCount - 1)
             {
+                GridView1.EditIndex = -1;
                 GridView1.PageIndex++;
                 GridView1.DataBind();
             }
@@ -92,12 +87,15 @@ namespace QLNhanVien
 
         protected void GridView1_PageIndexChanging(object sender, GridViewPageEventArgs e)
         {
+            GridView1.EditIndex = -1;
             GridView1.PageIndex = e.NewPageIndex;
             GridView1.DataBind();
         }
 
+        // Tìm kiếm theo họ tên
         protected void btnTimKiem_Click(object sender, EventArgs e)
         {
+            GridView1.EditIndex = -1;
             txtTimKiem.Text = txtTimKiem.Text.Trim();
             GridView1.PageIndex = 0;
             GridView1.DataBind();
@@ -105,11 +103,13 @@ namespace QLNhanVien
 
         protected void btnHienTatCa_Click(object sender, EventArgs e)
         {
+            GridView1.EditIndex = -1;
             txtTimKiem.Text = "";
             GridView1.PageIndex = 0;
             GridView1.DataBind();
         }
 
+        // Kiểm tra trùng mã nhân viên
         private bool MaNVTonTai(string maNV)
         {
             using (SqlConnection conn = new SqlConnection(ConnStr))
@@ -122,6 +122,7 @@ namespace QLNhanVien
             }
         }
 
+        // Chỉ thêm nhân viên mới ở khung trên
         protected void btnThem_Click(object sender, EventArgs e)
         {
             string maNV = txtMaNV.Text.Trim();
@@ -133,48 +134,29 @@ namespace QLNhanVien
                 return;
             }
 
+            if (MaNVTonTai(maNV))
+            {
+                HienThongBao($"Mã nhân viên \"{maNV}\" đã tồn tại. Vui lòng nhập mã khác!", false);
+                txtMaNV.Focus();
+                return;
+            }
+
             try
             {
                 string ngaySinh = txtNgaySinh.Text;
-                if (IsEditMode)
-                {
-                    SqlDataSource1.UpdateParameters["MaNV"].DefaultValue = maNV;
-                    SqlDataSource1.UpdateParameters["HoTen"].DefaultValue = hoTen;
-                    SqlDataSource1.UpdateParameters["NgaySinh"].DefaultValue = string.IsNullOrEmpty(ngaySinh) ? null : ngaySinh;
-                    SqlDataSource1.UpdateParameters["GioiTinh"].DefaultValue = rblGioiTinh.SelectedValue;
-                    SqlDataSource1.UpdateParameters["DiaChi"].DefaultValue = txtDiaChi.Text.Trim();
-                    SqlDataSource1.UpdateParameters["DienThoai"].DefaultValue = txtDienThoai.Text.Trim();
-                    SqlDataSource1.UpdateParameters["Email"].DefaultValue = txtEmail.Text.Trim();
-                    SqlDataSource1.UpdateParameters["MaPhong"].DefaultValue = ddlPhongBan.SelectedValue;
+                SqlDataSource1.InsertParameters["MaNV"].DefaultValue = maNV;
+                SqlDataSource1.InsertParameters["HoTen"].DefaultValue = hoTen;
+                SqlDataSource1.InsertParameters["NgaySinh"].DefaultValue = string.IsNullOrEmpty(ngaySinh) ? null : ngaySinh;
+                SqlDataSource1.InsertParameters["GioiTinh"].DefaultValue = rblGioiTinh.SelectedValue;
+                SqlDataSource1.InsertParameters["DiaChi"].DefaultValue = txtDiaChi.Text.Trim();
+                SqlDataSource1.InsertParameters["DienThoai"].DefaultValue = txtDienThoai.Text.Trim();
+                SqlDataSource1.InsertParameters["Email"].DefaultValue = txtEmail.Text.Trim();
+                SqlDataSource1.InsertParameters["MaPhong"].DefaultValue = ddlPhongBan.SelectedValue;
 
-                    SqlDataSource1.Update();
-                    ResetForm();
-                    HienThongBao($"Cập nhật nhân viên {maNV} thành công!", true);
-                }
-                else
-                {
-                    if (MaNVTonTai(maNV))
-                    {
-                        HienThongBao($"Mã nhân viên \"{maNV}\" đã tồn tại. Vui lòng nhập mã khác!", false);
-                        txtMaNV.Focus();
-                        return;
-                    }
-
-                    SqlDataSource1.InsertParameters["MaNV"].DefaultValue = maNV;
-                    SqlDataSource1.InsertParameters["HoTen"].DefaultValue = hoTen;
-                    SqlDataSource1.InsertParameters["NgaySinh"].DefaultValue = string.IsNullOrEmpty(ngaySinh) ? null : ngaySinh;
-                    SqlDataSource1.InsertParameters["GioiTinh"].DefaultValue = rblGioiTinh.SelectedValue;
-                    SqlDataSource1.InsertParameters["DiaChi"].DefaultValue = txtDiaChi.Text.Trim();
-                    SqlDataSource1.InsertParameters["DienThoai"].DefaultValue = txtDienThoai.Text.Trim();
-                    SqlDataSource1.InsertParameters["Email"].DefaultValue = txtEmail.Text.Trim();
-                    SqlDataSource1.InsertParameters["MaPhong"].DefaultValue = ddlPhongBan.SelectedValue;
-
-                    SqlDataSource1.Insert();
-                    ResetForm();
-                    HienThongBao($"Thêm nhân viên mới {maNV} thành công!", true);
-                }
-
+                SqlDataSource1.Insert();
+                ResetForm();
                 GridView1.DataBind();
+                HienThongBao($"Thêm nhân viên mới {maNV} thành công!", true);
             }
             catch (Exception ex)
             {
@@ -182,6 +164,21 @@ namespace QLNhanVien
             }
         }
 
+        // Thông báo khi sửa trực tiếp trong bảng thành công
+        protected void GridView1_RowUpdated(object sender, GridViewUpdatedEventArgs e)
+        {
+            if (e.Exception == null)
+            {
+                HienThongBao("Cập nhật thông tin nhân viên thành công!", true);
+            }
+            else
+            {
+                HienThongBao("Không thể cập nhật nhân viên: " + e.Exception.Message, false);
+                e.ExceptionHandled = true;
+            }
+        }
+
+        // Thông báo khi xóa nhân viên thành công
         protected void GridView1_RowDeleted(object sender, GridViewDeletedEventArgs e)
         {
             if (e.Exception == null)
@@ -195,50 +192,6 @@ namespace QLNhanVien
             }
         }
 
-        protected void GridView1_RowCommand(object sender, GridViewCommandEventArgs e)
-        {
-            if (e.CommandName == "SuaNV")
-            {
-                string maNV = e.CommandArgument.ToString().Trim();
-                using (SqlConnection conn = new SqlConnection(ConnStr))
-                using (SqlCommand cmd = new SqlCommand("SELECT * FROM [NhanVien] WHERE RTRIM([MaNV]) = @MaNV", conn))
-                {
-                    cmd.Parameters.AddWithValue("@MaNV", maNV);
-                    conn.Open();
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                        {
-                            txtMaNV.Text = reader["MaNV"].ToString().Trim();
-                            txtMaNV.ReadOnly = true;
-                            txtHoTen.Text = reader["HoTen"].ToString();
-                            txtDiaChi.Text = reader["DiaChi"].ToString();
-                            txtDienThoai.Text = reader["DienThoai"].ToString();
-                            txtEmail.Text = reader["Email"].ToString();
-
-                            txtNgaySinh.Text = reader["NgaySinh"] != DBNull.Value
-                                ? Convert.ToDateTime(reader["NgaySinh"]).ToString("yyyy-MM-dd")
-                                : "";
-
-                            string gioiTinh = reader["GioiTinh"].ToString().Trim();
-                            if (rblGioiTinh.Items.FindByValue(gioiTinh) != null)
-                                rblGioiTinh.SelectedValue = gioiTinh;
-
-                            string maPhong = reader["MaPhong"].ToString().Trim();
-                            if (ddlPhongBan.Items.FindByValue(maPhong) != null)
-                                ddlPhongBan.SelectedValue = maPhong;
-
-                            IsEditMode = true;
-                            lblFormTitle.Text = "Cập nhật thông tin nhân viên";
-                            lblBtnText.Text = "Cập nhật";
-                            iconAdd.Visible = false;
-                            lblThongBao.Visible = false;
-                        }
-                    }
-                }
-            }
-        }
-
         protected void btnLamMoi_Click(object sender, EventArgs e)
         {
             ResetForm();
@@ -248,7 +201,6 @@ namespace QLNhanVien
         private void ResetForm()
         {
             txtMaNV.Text = "";
-            txtMaNV.ReadOnly = false;
             txtHoTen.Text = "";
             txtNgaySinh.Text = "";
             txtDiaChi.Text = "";
@@ -257,11 +209,6 @@ namespace QLNhanVien
             rblGioiTinh.SelectedValue = "Nam";
             if (ddlPhongBan.Items.Count > 0)
                 ddlPhongBan.SelectedIndex = 0;
-
-            IsEditMode = false;
-            lblFormTitle.Text = "Thêm nhân viên mới";
-            lblBtnText.Text = "Thêm nhân viên";
-            iconAdd.Visible = true;
         }
 
         private void HienThongBao(string noiDung, bool thanhCong)

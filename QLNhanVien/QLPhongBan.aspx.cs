@@ -108,5 +108,18 @@ namespace QLNhanVien
             lblThongBaoPB.CssClass = thanhCong ? "alert-box alert-success" : "alert-box alert-error";
             lblThongBaoPB.Visible = true;
         }
+
+        protected void GridView1_RowUpdated(object sender, GridViewUpdatedEventArgs e)
+        {
+            if (e.Exception == null)
+            {
+                HienThongBao("Cập nhật thông tin nhân viên thành công!", true);
+            }
+            else
+            {
+                HienThongBao("Không thể cập nhật nhân viên: " + e.Exception.Message, false);
+                e.ExceptionHandled = true;
+            }
+        }
     }
 }

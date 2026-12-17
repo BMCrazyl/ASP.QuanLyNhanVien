@@ -10,6 +10,31 @@
             box-sizing: border-box;
         }
 
+        .gv-input {
+            width: 100%;
+            min-width: 90px;
+            height: 32px;
+            padding: 4px 8px;
+            font-size: 13px;
+            font-family: inherit;
+            border: 1px solid #93b4d8;
+            border-radius: 4px;
+            outline: none;
+        }
+
+            .gv-input:focus {
+                border-color: #1877f2;
+                box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.15);
+            }
+
+        .btn-save {
+            background-color: #2f8c3a;
+        }
+
+        .btn-cancel {
+            background-color: #6b7280;
+        }
+
         body {
             font-family: "Segoe UI", Arial, sans-serif;
             background-color: #f8f9fb;
@@ -198,16 +223,26 @@
                 SelectCommand="SELECT [MaPhong], [TenPhong], (RTRIM([MaPhong]) + ' - ' + [TenPhong]) AS HienThi FROM [PhongBan]"></asp:SqlDataSource>
 
             <asp:SqlDataSource ID="SqlDataSource2" runat="server"
-                ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString %>"
-                SelectCommand="SELECT [MaNV], [HoTen], [NgaySinh], [GioiTinh], [DiaChi], [DienThoai], [Email], [MaPhong] FROM [NhanVien] WHERE ([MaPhong] = @MaPhong)"
-                DeleteCommand="DELETE FROM [NhanVien] WHERE [MaNV] = @MaNV">
-                <SelectParameters>
-                    <asp:ControlParameter ControlID="DropDownList1" Name="MaPhong" PropertyName="SelectedValue" Type="String" />
-                </SelectParameters>
-                <DeleteParameters>
-                    <asp:Parameter Name="MaNV" Type="String" />
-                </DeleteParameters>
-            </asp:SqlDataSource>
+    ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString %>"
+    SelectCommand="SELECT [MaNV], [HoTen], [NgaySinh], RTRIM([GioiTinh]) AS GioiTinh, [DiaChi], [DienThoai], [Email], [MaPhong] FROM [NhanVien] WHERE ([MaPhong] = @MaPhong)"
+    UpdateCommand="UPDATE [NhanVien] SET [HoTen] = @HoTen, [NgaySinh] = @NgaySinh, [GioiTinh] = @GioiTinh, [DiaChi] = @DiaChi, [DienThoai] = @DienThoai, [Email] = @Email WHERE [MaNV] = @MaNV"
+    DeleteCommand="DELETE FROM [NhanVien] WHERE [MaNV] = @MaNV">
+    <SelectParameters>
+        <asp:ControlParameter ControlID="DropDownList1" Name="MaPhong" PropertyName="SelectedValue" Type="String" />
+    </SelectParameters>
+    <UpdateParameters>
+        <asp:Parameter Name="HoTen" Type="String" />
+        <asp:Parameter Name="NgaySinh" Type="DateTime" />
+        <asp:Parameter Name="GioiTinh" Type="String" />
+        <asp:Parameter Name="DiaChi" Type="String" />
+        <asp:Parameter Name="DienThoai" Type="String" />
+        <asp:Parameter Name="Email" Type="String" />
+        <asp:Parameter Name="MaNV" Type="String" />
+    </UpdateParameters>
+    <DeleteParameters>
+        <asp:Parameter Name="MaNV" Type="String" />
+    </DeleteParameters>
+</asp:SqlDataSource>
 
             <!-- Khung chọn phòng ban -->
             <div class="card-box">
@@ -253,54 +288,119 @@
             <div class="card-body">
                 <div class="table-wrapper">
                     <asp:GridView ID="GridView1" runat="server"
-                        AutoGenerateColumns="False"
-                        DataKeyNames="MaNV"
-                        DataSourceID="SqlDataSource2"
-                        CssClass="gv-nhanvien"
-                        GridLines="None"
-                        EmptyDataText="Chưa có nhân viên nào trong phòng ban này."
-                        OnDataBound="GridView1_DataBound"
-                        OnRowCommand="GridView1_RowCommand"
-                        OnRowDeleted="GridView1_RowDeleted">
-                        <Columns>
-                            <asp:TemplateField HeaderText="#">
-                                <ItemTemplate>
-                                    <%# Container.DataItemIndex + 1 %>
-                                </ItemTemplate>
-                            </asp:TemplateField>
+    AutoGenerateColumns="False"
+    DataKeyNames="MaNV"
+    DataSourceID="SqlDataSource2"
+    CssClass="gv-nhanvien"
+    GridLines="None"
+    EmptyDataText="Chưa có nhân viên nào trong phòng ban này."
+    OnDataBound="GridView1_DataBound"
+    OnRowUpdated="GridView1_RowUpdated"
+    OnRowDeleted="GridView1_RowDeleted">
+    <Columns>
+        <asp:TemplateField HeaderText="#">
+            <ItemTemplate>
+                <%# Container.DataItemIndex + 1 %>
+            </ItemTemplate>
+        </asp:TemplateField>
 
-                            <asp:BoundField DataField="MaNV" HeaderText="Mã NV" ReadOnly="True" />
+        <asp:BoundField DataField="MaNV" HeaderText="Mã NV" ReadOnly="True" />
 
-                            <asp:BoundField DataField="HoTen" HeaderText="Họ tên">
-                                <ItemStyle CssClass="text-left" />
-                            </asp:BoundField>
+        <asp:TemplateField HeaderText="Họ tên">
+            <ItemTemplate>
+                <%# Eval("HoTen") %>
+            </ItemTemplate>
+            <EditItemTemplate>
+                <asp:TextBox ID="txtHoTenEdit" runat="server" Text='<%# Bind("HoTen") %>' CssClass="gv-input" Style="min-width: 150px;" />
+            </EditItemTemplate>
+            <ItemStyle CssClass="text-left" />
+        </asp:TemplateField>
 
-                            <asp:BoundField DataField="NgaySinh" HeaderText="Ngày sinh" DataFormatString="{0:dd/MM/yyyy}" />
+        <asp:TemplateField HeaderText="Ngày sinh">
+            <ItemTemplate>
+                <%# Eval("NgaySinh", "{0:dd/MM/yyyy}") %>
+            </ItemTemplate>
+            <EditItemTemplate>
+                <asp:TextBox ID="txtNgaySinhEdit" runat="server" Text='<%# Bind("NgaySinh", "{0:yyyy-MM-dd}") %>' TextMode="Date" CssClass="gv-input" />
+            </EditItemTemplate>
+        </asp:TemplateField>
 
-                            <asp:BoundField DataField="GioiTinh" HeaderText="Giới tính" />
+        <asp:TemplateField HeaderText="Giới tính">
+            <ItemTemplate>
+                <%# Eval("GioiTinh") %>
+            </ItemTemplate>
+            <EditItemTemplate>
+                <asp:DropDownList ID="ddlGioiTinhEdit" runat="server" SelectedValue='<%# Bind("GioiTinh") %>' CssClass="gv-input" Style="min-width: 72px;">
+                    <asp:ListItem Value="Nam">Nam</asp:ListItem>
+                    <asp:ListItem Value="Nữ">Nữ</asp:ListItem>
+                </asp:DropDownList>
+            </EditItemTemplate>
+        </asp:TemplateField>
 
-                            <asp:BoundField DataField="DiaChi" HeaderText="Địa chỉ" />
+        <asp:TemplateField HeaderText="Địa chỉ">
+            <ItemTemplate>
+                <%# Eval("DiaChi") %>
+            </ItemTemplate>
+            <EditItemTemplate>
+                <asp:TextBox ID="txtDiaChiEdit" runat="server" Text='<%# Bind("DiaChi") %>' CssClass="gv-input" />
+            </EditItemTemplate>
+        </asp:TemplateField>
 
-                            <asp:BoundField DataField="DienThoai" HeaderText="Điện thoại" />
+        <asp:TemplateField HeaderText="Điện thoại">
+            <ItemTemplate>
+                <%# Eval("DienThoai") %>
+            </ItemTemplate>
+            <EditItemTemplate>
+                <asp:TextBox ID="txtDienThoaiEdit" runat="server" Text='<%# Bind("DienThoai") %>' CssClass="gv-input" />
+            </EditItemTemplate>
+        </asp:TemplateField>
 
-                            <asp:BoundField DataField="Email" HeaderText="Email" />
+        <asp:TemplateField HeaderText="Email">
+            <ItemTemplate>
+                <%# Eval("Email") %>
+            </ItemTemplate>
+            <EditItemTemplate>
+                <asp:TextBox ID="txtEmailEdit" runat="server" Text='<%# Bind("Email") %>' CssClass="gv-input" Style="min-width: 150px;" />
+            </EditItemTemplate>
+        </asp:TemplateField>
 
-                            <asp:TemplateField HeaderText="Thao tác">
-                                <ItemTemplate>
-                                    <div class="action-group">
-                                        <asp:LinkButton ID="btnXoa" runat="server" CssClass="btn-action btn-delete"
-                                            CommandName="Delete"
-                                            OnClientClick="return confirm('Bạn có chắc chắn muốn xóa nhân viên này?');">
-                                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
-                                                </svg>
-                                                Xóa
-                                        </asp:LinkButton>
-                                    </div>
-                                </ItemTemplate>
-                            </asp:TemplateField>
-                        </Columns>
-                    </asp:GridView>
+        <asp:TemplateField HeaderText="Thao tác">
+            <ItemTemplate>
+                <div class="action-group">
+                    <asp:LinkButton ID="btnSua" runat="server" CssClass="btn-action btn-edit"
+                        CommandName="Edit">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+                        </svg>
+                        Sửa
+                    </asp:LinkButton>
+
+                    <asp:LinkButton ID="btnXoa" runat="server" CssClass="btn-action btn-delete"
+                        CommandName="Delete"
+                        OnClientClick="return confirm('Bạn có chắc chắn muốn xóa nhân viên này?');">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                        </svg>
+                        Xóa
+                    </asp:LinkButton>
+                </div>
+            </ItemTemplate>
+            <EditItemTemplate>
+                <div class="action-group">
+                    <asp:LinkButton ID="btnLuu" runat="server" CssClass="btn-action btn-save"
+                        CommandName="Update">
+                        Lưu
+                    </asp:LinkButton>
+
+                    <asp:LinkButton ID="btnHuy" runat="server" CssClass="btn-action btn-cancel"
+                        CommandName="Cancel" CausesValidation="false">
+                        Hủy
+                    </asp:LinkButton>
+                </div>
+            </EditItemTemplate>
+        </asp:TemplateField>
+    </Columns>
+</asp:GridView>
                 </div>
 
                 <div class="table-footer">
