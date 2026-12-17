@@ -96,7 +96,6 @@ namespace QLNhanVien
             GridView1.DataBind();
         }
 
-        // Câu 15: Tìm kiếm theo họ tên
         protected void btnTimKiem_Click(object sender, EventArgs e)
         {
             txtTimKiem.Text = txtTimKiem.Text.Trim();
@@ -111,7 +110,6 @@ namespace QLNhanVien
             GridView1.DataBind();
         }
 
-        // Câu 16: Kiểm tra trùng mã nhân viên trên toàn bộ bảng NhanVien
         private bool MaNVTonTai(string maNV)
         {
             using (SqlConnection conn = new SqlConnection(ConnStr))
@@ -124,7 +122,6 @@ namespace QLNhanVien
             }
         }
 
-        // Câu 16 & 17: Thêm / Sửa nhân viên + thông báo thành công
         protected void btnThem_Click(object sender, EventArgs e)
         {
             string maNV = txtMaNV.Text.Trim();
@@ -185,7 +182,6 @@ namespace QLNhanVien
             }
         }
 
-        // Câu 17: Thông báo khi xóa nhân viên thành công
         protected void GridView1_RowDeleted(object sender, GridViewDeletedEventArgs e)
         {
             if (e.Exception == null)

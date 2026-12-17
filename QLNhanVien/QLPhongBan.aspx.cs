@@ -33,7 +33,6 @@ namespace QLNhanVien
             lblThongKe.Text = $"Hiển thị {soDong} / {soDong} nhân viên";
         }
 
-        // Câu 17: Thông báo khi xóa nhân viên thành công
         protected void GridView1_RowDeleted(object sender, GridViewDeletedEventArgs e)
         {
             if (e.Exception == null)
@@ -47,7 +46,6 @@ namespace QLNhanVien
             }
         }
 
-        // Câu 18: Chặn xóa phòng ban đang có nhân viên trực thuộc
         protected void btnXoaPhongBan_Click(object sender, EventArgs e)
         {
             if (DropDownList1.SelectedItem == null)
@@ -101,7 +99,6 @@ namespace QLNhanVien
             if (e.CommandName == "SuaNV")
             {
                 string maNV = e.CommandArgument.ToString();
-                // Response.Redirect("QLNhanVien.aspx?MaNV=" + maNV);
             }
         }
 

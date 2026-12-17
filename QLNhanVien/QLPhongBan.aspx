@@ -193,12 +193,10 @@
     <form id="form1" runat="server">
         <div class="page-container">
 
-            <!-- Nguồn dữ liệu Phòng ban -->
             <asp:SqlDataSource ID="SqlDataSource1" runat="server"
                 ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString %>"
                 SelectCommand="SELECT [MaPhong], [TenPhong], (RTRIM([MaPhong]) + ' - ' + [TenPhong]) AS HienThi FROM [PhongBan]"></asp:SqlDataSource>
 
-            <!-- Nguồn dữ liệu Nhân viên lọc theo phòng ban đang chọn -->
             <asp:SqlDataSource ID="SqlDataSource2" runat="server"
                 ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString %>"
                 SelectCommand="SELECT [MaNV], [HoTen], [NgaySinh], [GioiTinh], [DiaChi], [DienThoai], [Email], [MaPhong] FROM [NhanVien] WHERE ([MaPhong] = @MaPhong)"
@@ -262,7 +260,8 @@
                         GridLines="None"
                         EmptyDataText="Chưa có nhân viên nào trong phòng ban này."
                         OnDataBound="GridView1_DataBound"
-                        OnRowCommand="GridView1_RowCommand">
+                        OnRowCommand="GridView1_RowCommand"
+                        OnRowDeleted="GridView1_RowDeleted">
                         <Columns>
                             <asp:TemplateField HeaderText="#">
                                 <ItemTemplate>
@@ -289,14 +288,6 @@
                             <asp:TemplateField HeaderText="Thao tác">
                                 <ItemTemplate>
                                     <div class="action-group">
-                                        <asp:LinkButton ID="btnSua" runat="server" CssClass="btn-action btn-edit"
-                                            CommandName="SuaNV" CommandArgument='<%# Eval("MaNV") %>'>
-                                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
-                                                </svg>
-                                                Sửa
-                                        </asp:LinkButton>
-
                                         <asp:LinkButton ID="btnXoa" runat="server" CssClass="btn-action btn-delete"
                                             CommandName="Delete"
                                             OnClientClick="return confirm('Bạn có chắc chắn muốn xóa nhân viên này?');">
@@ -316,9 +307,7 @@
                     <asp:Label ID="lblThongKe" runat="server" Text="Hiển thị 0 / 0 nhân viên"></asp:Label>
                 </div>
             </div>
-        </div>
-
-        </div>
+      </div>
     </form>
 </body>
 </html>

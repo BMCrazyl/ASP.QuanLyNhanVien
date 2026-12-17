@@ -6,7 +6,9 @@
     <meta charset="utf-8" />
     <title>Quản lý nhân viên</title>
     <style type="text/css">
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             font-family: "Segoe UI", Arial, sans-serif;
@@ -39,7 +41,9 @@
             border-bottom: 1px solid #9cc0e6;
         }
 
-        .card-body { padding: 20px 22px; }
+        .card-body {
+            padding: 20px 22px;
+        }
 
         /* Form 2 cột */
         .form-grid {
@@ -62,7 +66,9 @@
             color: #1f2937;
         }
 
-        .req { color: #dc2626; }
+        .req {
+            color: #dc2626;
+        }
 
         .form-control {
             width: 100%;
@@ -77,20 +83,34 @@
             outline: none;
         }
 
-        .form-control:focus {
-            border-color: #1877f2;
-            box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.15);
+            .form-control:focus {
+                border-color: #1877f2;
+                box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.15);
+            }
+
+            .form-control[readonly] {
+                background-color: #f1f5f9;
+                color: #475569;
+            }
+
+        .rbl-gioitinh {
+            border-collapse: collapse;
         }
 
-        .form-control[readonly] {
-            background-color: #f1f5f9;
-            color: #475569;
-        }
+            .rbl-gioitinh td {
+                padding-right: 36px;
+                font-size: 14px;
+                color: #1f2937;
+            }
 
-        .rbl-gioitinh { border-collapse: collapse; }
-        .rbl-gioitinh td { padding-right: 36px; font-size: 14px; color: #1f2937; }
-        .rbl-gioitinh input[type="radio"] { margin-right: 6px; cursor: pointer; }
-        .rbl-gioitinh label { cursor: pointer; }
+            .rbl-gioitinh input[type="radio"] {
+                margin-right: 6px;
+                cursor: pointer;
+            }
+
+            .rbl-gioitinh label {
+                cursor: pointer;
+            }
 
         .form-actions {
             display: flex;
@@ -115,10 +135,29 @@
             transition: opacity 0.15s ease;
         }
 
-        .btn-form:hover { opacity: 0.92; }
-        .btn-add { background-color: #2f8c3a; color: #ffffff; border: 1px solid #267730; }
-        .btn-reset { background-color: #f1f4f8; color: #1f2937; border: 1px solid #cbd5e1; }
-        .btn-search { background-color: #1877f2; color: #ffffff; border: 1px solid #1565c0; height: 36px; padding: 0 18px; }
+            .btn-form:hover {
+                opacity: 0.92;
+            }
+
+        .btn-add {
+            background-color: #2f8c3a;
+            color: #ffffff;
+            border: 1px solid #267730;
+        }
+
+        .btn-reset {
+            background-color: #f1f4f8;
+            color: #1f2937;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-search {
+            background-color: #1877f2;
+            color: #ffffff;
+            border: 1px solid #1565c0;
+            height: 36px;
+            padding: 0 18px;
+        }
 
         /* Hộp thông báo */
         .alert-box {
@@ -158,7 +197,10 @@
         }
 
         /* Bảng GridView */
-        .table-wrapper { width: 100%; overflow-x: auto; }
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
 
         .gv-nhanvien {
             width: 100%;
@@ -167,29 +209,39 @@
             background-color: #ffffff;
         }
 
-        .gv-nhanvien th {
-            background-color: #dbeafe;
-            color: #0b3d91;
-            font-weight: 700;
-            text-align: center;
-            padding: 11px 10px;
-            border: 1px solid #d7dee8;
-            white-space: nowrap;
+            .gv-nhanvien th {
+                background-color: #dbeafe;
+                color: #0b3d91;
+                font-weight: 700;
+                text-align: center;
+                padding: 11px 10px;
+                border: 1px solid #d7dee8;
+                white-space: nowrap;
+            }
+
+            .gv-nhanvien td {
+                padding: 10px 10px;
+                border: 1px solid #e1e6ed;
+                color: #1f2937;
+                vertical-align: middle;
+                text-align: center;
+                white-space: nowrap;
+            }
+
+            .gv-nhanvien tr:hover td {
+                background-color: #f8fbff;
+            }
+
+            .gv-nhanvien td.text-left {
+                text-align: left;
+                padding-left: 14px;
+            }
+
+        .action-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
-
-        .gv-nhanvien td {
-            padding: 10px 10px;
-            border: 1px solid #e1e6ed;
-            color: #1f2937;
-            vertical-align: middle;
-            text-align: center;
-            white-space: nowrap;
-        }
-
-        .gv-nhanvien tr:hover td { background-color: #f8fbff; }
-        .gv-nhanvien td.text-left { text-align: left; padding-left: 14px; }
-
-        .action-group { display: inline-flex; align-items: center; gap: 8px; }
 
         .btn-action {
             display: inline-flex;
@@ -206,10 +258,23 @@
             cursor: pointer;
         }
 
-        .btn-action:hover { opacity: 0.9; }
-        .btn-edit { background-color: #1877f2; }
-        .btn-delete { background-color: #ea4335; }
-        .btn-action svg { width: 13px; height: 13px; fill: currentColor; }
+            .btn-action:hover {
+                opacity: 0.9;
+            }
+
+        .btn-edit {
+            background-color: #1877f2;
+        }
+
+        .btn-delete {
+            background-color: #ea4335;
+        }
+
+        .btn-action svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+        }
 
         /* Chân bảng + phân trang */
         .table-footer {
@@ -248,13 +313,30 @@
             cursor: pointer;
         }
 
-        .pager-btn:last-child { border-right: none; }
-        .pager-btn:hover { background-color: #f1f5f9; }
-        .pager-btn.active { background-color: #1877f2; color: #ffffff; font-weight: 600; }
-        .pager-btn.disabled { color: #94a3b8; pointer-events: none; cursor: default; }
+            .pager-btn:last-child {
+                border-right: none;
+            }
+
+            .pager-btn:hover {
+                background-color: #f1f5f9;
+            }
+
+            .pager-btn.active {
+                background-color: #1877f2;
+                color: #ffffff;
+                font-weight: 600;
+            }
+
+            .pager-btn.disabled {
+                color: #94a3b8;
+                pointer-events: none;
+                cursor: default;
+            }
 
         @media (max-width: 820px) {
-            .form-grid { grid-template-columns: 1fr; }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -262,13 +344,10 @@
     <form id="form1" runat="server">
         <div class="page-container">
 
-            <!-- Nguồn dữ liệu Phòng ban -->
             <asp:SqlDataSource ID="SqlDataSourcePhongBan" runat="server"
                 ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString %>"
-                SelectCommand="SELECT [MaPhong], [TenPhong] FROM [PhongBan]">
-            </asp:SqlDataSource>
+                SelectCommand="SELECT [MaPhong], [TenPhong] FROM [PhongBan]"></asp:SqlDataSource>
 
-            <!-- Nguồn dữ liệu Nhân viên có lọc theo Họ tên -->
             <asp:SqlDataSource ID="SqlDataSource1" runat="server"
                 ConnectionString="<%$ ConnectionStrings:QLNhanVienConnectionString %>"
                 SelectCommand="SELECT nv.[MaNV], nv.[HoTen], nv.[NgaySinh], nv.[GioiTinh], nv.[DiaChi], nv.[DienThoai], nv.[Email], nv.[MaPhong], pb.[TenPhong] FROM [NhanVien] nv LEFT JOIN [PhongBan] pb ON nv.[MaPhong] = pb.[MaPhong] WHERE (@TuKhoa = N'' OR nv.[HoTen] LIKE N'%' + @TuKhoa + N'%')"
@@ -367,10 +446,10 @@
                         </asp:LinkButton>
 
                         <asp:LinkButton ID="btnLamMoi" runat="server" CssClass="btn-form btn-reset" OnClick="btnLamMoi_Click" CausesValidation="false">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </svg>
-                            Làm mới
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+    </svg>
+    Làm mới
                         </asp:LinkButton>
                     </div>
 
@@ -387,14 +466,12 @@
                 </div>
 
                 <div class="card-body">
-                    <!-- Thanh tìm kiếm theo họ tên (Câu 15) -->
                     <div class="search-bar">
                         <asp:TextBox ID="txtTimKiem" runat="server" CssClass="form-control search-input"
                             placeholder="Nhập họ tên nhân viên cần tìm..."></asp:TextBox>
-                        &nbsp;<asp:LinkButton ID="btnTimKiem" runat="server" CssClass="btn-form btn-search" OnClick="btnTimKiem_Click">
+                        <asp:LinkButton ID="btnTimKiem" runat="server" CssClass="btn-form btn-search" OnClick="btnTimKiem_Click">
                             Tìm kiếm
                         </asp:LinkButton>
-                        &nbsp;&nbsp;&nbsp;&nbsp;
                         <asp:LinkButton ID="btnHienTatCa" runat="server" CssClass="btn-form btn-reset" OnClick="btnHienTatCa_Click">
                             Tất cả
                         </asp:LinkButton>
@@ -440,19 +517,19 @@
                                         <div class="action-group">
                                             <asp:LinkButton ID="btnSua" runat="server" CssClass="btn-action btn-edit"
                                                 CommandName="SuaNV" CommandArgument='<%# Eval("MaNV") %>'>
-                                                <svg viewBox="0 0 24 24" aria-hidden="true">
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </svg>
-                                                Sửa
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" />
+    </svg>
+    Sửa
                                             </asp:LinkButton>
 
                                             <asp:LinkButton ID="btnXoa" runat="server" CssClass="btn-action btn-delete"
                                                 CommandName="Delete"
                                                 OnClientClick="return confirm('Bạn có chắc chắn muốn xóa nhân viên này?');">
-                                                <svg viewBox="0 0 24 24" aria-hidden="true">
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </svg>
-                                                Xóa
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+    </svg>
+    Xóa
                                             </asp:LinkButton>
                                         </div>
                                     </ItemTemplate>
